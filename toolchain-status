@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""Repo-root executable wrapper for the toolchain-status CLI."""
+
+import sys
+
+from toolchain_status.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())
