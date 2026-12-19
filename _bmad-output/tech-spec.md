@@ -5,7 +5,8 @@ version: 1.0.0
 type: story
 card: t_34762ad7
 board: sdlc-pilot
-status: draft
+status: approved
+gate1: approved 2026-12-19
 created: 2026-12-19
 updated: 2026-12-19
 ---
@@ -18,6 +19,10 @@ Kanban card `t_34762ad7` on board `sdlc-pilot`: a small, read-only `toolchain-st
 
 - **Reader:** developers on the pilot who need an offline, one-command read of the committed toolchain fixture.
 - **Form factor:** Python CLI, standard library only.
+- **Entry points:** a repo-root executable `toolchain-status` wrapper and
+  `python3 -m toolchain_status`.
+- **Files:** `toolchain_status/` package, root `toolchain-status` wrapper,
+  `fixtures/toolchain.json`, and `tests/test_toolchain_status.py`.
 - **Data:** one local JSON fixture (non-secret example data), read-only.
 - **Out of scope:** network access, credentials/secrets, production data, file writes or mutation, packaging/publishing, non-stdlib dependencies.
 
@@ -49,13 +54,16 @@ Kanban card `t_34762ad7` on board `sdlc-pilot`: a small, read-only `toolchain-st
 
 Gate 1 decision material. The human maintainer approves this spec; acceptance is verified at Build by the unit-test suite.
 
-- **AC-01:** `toolchain-status` runs from the repo root and prints a summary table to stdout.
+- **AC-01:** `toolchain-status` (repo-root executable wrapper) and
+  `python3 -m toolchain_status` run from the repo root and print a summary table to stdout.
 - **AC-02:** Exit code is 0 when the fixture is present and well formed.
 - **AC-03:** Unit tests pass for the happy path, an empty fixture, a missing file, and malformed JSON.
 - **AC-04:** No network access, no credential reads, and no production data are used.
 
-## Open questions
+## Gate 1 resolutions (approved 2026-12-19)
 
-- **OQ-01:** Exact filename and location of the fixture (proposed `fixtures/toolchain.json`, relative to CWD) — confirm before Build writes code.
-- **OQ-02:** Exact command name and entry point (proposed `toolchain-status`, run as `python -m toolchain_status` or a console script) — confirm before Build writes code.
-- **OQ-03:** Whether the unit tests use only stdlib `unittest` (proposed) or a third-party runner — stdlib preferred to keep the story smallest.
+- **OQ-01:** Fixture at `fixtures/toolchain.json`, relative to the current working directory.
+- **OQ-02:** Provide both a repo-root executable `toolchain-status` wrapper and
+  `python3 -m toolchain_status`.
+- **OQ-03:** Use stdlib `unittest` only.
+- **OQ-04 and OQ-05:** Resolved in `test-plan.md`.

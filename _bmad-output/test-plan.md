@@ -5,7 +5,8 @@ version: 1.0.0
 type: story
 card: t_34762ad7
 board: sdlc-pilot
-status: draft
+status: approved
+gate1: approved 2026-12-19
 created: 2026-12-19
 updated: 2026-12-19
 ---
@@ -50,7 +51,8 @@ Unit tests for `toolchain-status` only. No integration, network, credential, or 
 
 Run `python -m unittest discover` (or equivalent stdlib runner) from the repo root. Gate 2 merge requires a fresh-context, read-only OpenCode review plus passing tests.
 
-## Open questions
+## Gate 1 resolutions (approved 2026-12-19)
 
-- **OQ-04:** Exact test file location (proposed `tests/test_toolchain_status.py`) — confirm at Build.
-- **OQ-05:** Exact fixture schema (proposed: list of `{name, version, status}` objects) — confirm at Build.
+- **OQ-04:** Tests live at `tests/test_toolchain_status.py`.
+- **OQ-05:** The fixture is a JSON list of `{name, version, status}` objects; `status` is
+  one of `ok`, `warn`, or `error`.

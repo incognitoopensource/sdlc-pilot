@@ -3,7 +3,8 @@ title: toolchain-status CLI
 template: brief
 version: 1.0.0
 description: "Read-only CLI that prints a toolchain summary from a local fixture, with unit tests."
-status: draft
+status: approved
+gate1: approved 2026-12-19
 created: 2026-12-19
 updated: 2026-12-19
 ---
