@@ -1,0 +1,12 @@
+version: 1
+general:
+  domain: http://127.0.0.1:18080
+secrets-management:
+  project-id: 83f5cdb2-0366-4b5f-85de-b8ecb11f952d
+  environment: dev
+  overrides:
+    git-branch:
+      - branch: main
+        environment: prod
+      - branch: staging
+        environment: staging
