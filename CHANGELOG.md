@@ -11,8 +11,9 @@ maintainer explicitly approves a release.
 - Hardened the CI workflow by pinning GitHub Actions to reviewed commit SHAs and pinning the
   `ruff` and `mypy` versions.
 - Added open-source readiness documentation and verification for the public pilot.
-- Added the protected release-workflow design, local release dry-run verification, and end-to-end dry-run evidence.
+- Added the protected release-workflow design, local and end-to-end release dry-run verification, and Node.js 24 action pins.
 
 ## [0.0.0] - 2026-12-20
 
 - Initial private pilot repository and BMad planning setup.
+- Added the open-source readiness documentation, verification, and MetaMCP integration pilot notes.

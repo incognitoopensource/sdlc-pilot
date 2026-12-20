@@ -26,3 +26,6 @@ If a future deployment fails:
 
 No release, tag, deployment, or production migration is performed by the current pilot
 workflow.
+
+The local MetaMCP pilot is also outside the release path: it runs only on loopback, uses
+private endpoints and scoped API keys, and has no OpenCode or production connection.
