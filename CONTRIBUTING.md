@@ -1,6 +1,6 @@
 # Contributing
 
-This is a private, non-production pilot repository. Contributions follow the workflow in
+This is a public, non-production pilot repository. Contributions follow the workflow in
 [AGENTS.md](AGENTS.md).
 
 ## Workflow
