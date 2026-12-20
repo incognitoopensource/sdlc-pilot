@@ -20,6 +20,14 @@ class CiWorkflowTests(unittest.TestCase):
         for value in uses:
             match = re.fullmatch(r"[^/@]+/[^/@]+@([0-9a-f]{40})", value)
             self.assertIsNotNone(match, f"action is not pinned to a full SHA: {value}")
+        self.assertIn(
+            "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            self.text,
+        )
+        self.assertIn(
+            "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            self.text,
+        )
 
     def test_check_tools_and_gitleaks_are_versioned(self) -> None:
         self.assertIn('RUFF_VERSION: "0.17.8"', self.text)
