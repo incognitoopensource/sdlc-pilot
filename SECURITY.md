@@ -1,6 +1,6 @@
 # Security Policy
 
-This repository is a private, non-production SDLC pilot. It must not contain production
+This repository is a public, non-production SDLC pilot. It must not contain production
 credentials or production data.
 
 ## Reporting a vulnerability

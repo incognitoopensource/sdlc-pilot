@@ -2,7 +2,8 @@
 
 The pilot has no production deployment configured. A release or deployment requires a
 separate human approval and a supported target environment; do not infer one from this
-document.
+document. The manual workflow is described in
+[protected-release-workflow.md](protected-release-workflow.md), and it is dry-run only.
 
 Before any future release:
 

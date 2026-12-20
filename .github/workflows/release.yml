@@ -1,0 +1,80 @@
+name: Protected release (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Protected GitHub environment to target"
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+      ref:
+        description: "Git ref (branch, tag, or commit) to verify"
+        required: true
+        default: "main"
+        type: string
+      gate3_approved:
+        description: "I confirm human Gate 3 approval for this action"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require explicit Gate 3 confirmation
+        run: |
+          if [ "${{ inputs.gate3_approved }}" != "true" ]; then
+            echo "Gate 3 approval is required; no release action was performed." >&2
+            exit 1
+          fi
+          echo "Gate 3 confirmation recorded for environment ${{ inputs.environment }}."
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@82c7e631bb3cdc910f68e0081d67478d79c6982d # v5.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned check tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "ruff==0.17.8" "mypy==2.5.0"
+      - name: Verify tests and checks
+        run: |
+          python -m unittest discover -v
+          ruff check toolchain_status tests
+          mypy toolchain_status tests
+      - name: Record dry-run release evidence
+        run: |
+          echo "Dry run only; environment=${{ inputs.environment }}; ref=${{ inputs.ref }}; commit=$(git rev-parse HEAD)"
+          echo "No deployment target is configured; no release or production action was performed."
+
+  staging:
+    if: ${{ inputs.environment == 'staging' && inputs.gate3_approved == true }}
+    needs: verify
+    environment: staging
+    runs-on: ubuntu-latest
+    steps:
+      - name: Staging release dry run
+        run: |
+          echo "Gate 3 approved for staging; this is a dry-run placeholder."
+          echo "No deployment was performed."
+
+  production:
+    if: ${{ inputs.environment == 'production' && inputs.gate3_approved == true }}
+    needs: verify
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Production release dry run
+        run: |
+          echo "Gate 3 approved for production; this is a dry-run placeholder."
+          echo "No deployment was performed."
