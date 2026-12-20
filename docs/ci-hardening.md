@@ -7,8 +7,8 @@ verification and secret scanning; it does not merge, deploy, or release.
 
 | Component | Pin | Reason |
 | --- | --- | --- |
-| `actions/checkout` | `11bd71901bbe5b1630ceea73d27597364c9af683` (`v4.2.2`) | Reviewed commit SHA, not a moving tag. |
-| `actions/setup-python` | `82c7e631bb3cdc910f68e0081d67478d79c6982d` (`v5.1.0`) | Reviewed commit SHA, not a moving tag. |
+| `actions/checkout` | `3d3c42e5aac5ba805825da76410c181273ba90b1` (`v7.0.1`) | Reviewed commit SHA, not a moving tag; Node.js 24 runtime. |
+| `actions/setup-python` | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` (`v7.1.0`) | Reviewed commit SHA, not a moving tag; Node.js 24 runtime. |
 | Python | `3.12` | Supported test and type-check runtime. |
 | `ruff` | `0.17.8` | Explicit lint version for reproducible results. |
 | `mypy` | `2.5.0` | Explicit type-check version for reproducible results. |
@@ -25,6 +25,8 @@ verification and secret scanning; it does not merge, deploy, or release.
 
 ## Branch protection status
 
-Branch protection and repository rulesets are not enabled on this private repository:
-GitHub returns HTTP 403 for those controls without GitHub Pro or public visibility. Gate 2 is
-currently enforced by the human process and the PR-only workflow, not by a repository rule.
+The repository is now public and `main` branch protection requires the `checks` and
+`secret-scan` status checks (admins included; force pushes/deletions disabled). A required PR
+approval is not currently enabled because the owner is the sole collaborator and GitHub does
+not allow self-approval. Gate 2 remains a human process decision until a second reviewer is
+available.
