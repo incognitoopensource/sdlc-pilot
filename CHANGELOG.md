@@ -11,7 +11,7 @@ maintainer explicitly approves a release.
 - Hardened the CI workflow by pinning GitHub Actions to reviewed commit SHAs and pinning the
   `ruff` and `mypy` versions.
 - Added open-source readiness documentation and verification for the public pilot.
-- Added the protected release-workflow design and local release dry-run verification.
+- Added the protected release-workflow design, local release dry-run verification, and end-to-end dry-run evidence.
 
 ## [0.0.0] - 2026-12-20
 

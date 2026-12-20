@@ -36,6 +36,14 @@ class ReleaseWorkflowTests(unittest.TestCase):
         for forbidden in ("kubectl", "terraform apply", "supabase db push", "deploy-command"):
             self.assertNotIn(forbidden, lowered)
 
+    def test_workflow_has_no_write_permissions_for_dry_run(self) -> None:
+        self.assertIn("permissions:\n  contents: read", self.text)
+        self.assertNotIn("deployments: write", self.text)
+
+    def test_workflow_validates_environment_and_ref(self) -> None:
+        self.assertIn("invalid environment", self.text)
+        self.assertIn("ref must not be blank", self.text)
+
 
 if __name__ == "__main__":
     unittest.main()

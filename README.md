@@ -31,7 +31,8 @@ verification. The repository remains non-production; no release or deployment ha
 configured.
 
 See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
-[protected-release-workflow.md](docs/protected-release-workflow.md), and
+[protected-release-workflow.md](docs/protected-release-workflow.md),
+[release-dry-run-evidence.md](docs/release-dry-run-evidence.md), and
 [release-and-rollback.md](docs/release-and-rollback.md) for the current pilot process.
 
 ## License
