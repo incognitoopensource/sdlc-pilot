@@ -22,15 +22,25 @@ repository.
   merge.
 - See [AGENTS.md](AGENTS.md) for the shared engineering constitution.
 
+## Status
+
+The Phase 3 pilot story is merged: the read-only `toolchain-status` CLI, fixture, unit
+tests, and minimal CI are in `main`. Phase 4 has started with CI hardening and repository
+readiness documentation. The repository remains private and non-production; no release or
+deployment has been configured.
+
+See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
+and [docs/release-and-rollback.md](docs/release-and-rollback.md) for the current pilot
+process.
+
+## License
+
+[MIT](LICENSE)
+
 ## Pilot setup
 
 - GitHub repository: `incognitoopensource/sdlc-pilot` (private)
 - Hermes Kanban board/project: `sdlc-pilot`
 - Infisical project: `sdlc-pilot` (project ID `83f5cdb2-0366-4b5f-85de-b8ecb11f952d`)
-- Planned first story: a small, read-only toolchain-status CLI that reads a local fixture and
-  has unit tests. The story is not implemented until Gate 1 and Build are complete.
-
-## Status
-
-The repository is being initialized for Phase 3. The technical spec and first story are
-pending planning and Gate 1 approval.
+- First story: a small, read-only toolchain-status CLI that reads a local fixture and has
+  unit tests.

@@ -1,0 +1,11 @@
+# Phase 4 open-source readiness — Gate 1 approval
+
+**Decision:** The maintainer selected "Open-source readiness files" as the next Phase 4
+story on 2026-12-20 (Asia/Calcutta).
+
+**Approved scope:** Add the repository's open-source community and release-readiness
+documentation, verification tests, and accurate README status; keep the repository private,
+perform no publication/release/deployment, and do not invent a license without a maintainer
+decision.
+
+**Gate status:** Gate 1 approved for this story; Gate 2 remains pending human merge approval.
