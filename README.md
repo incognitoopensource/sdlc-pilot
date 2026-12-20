@@ -1,6 +1,6 @@
 # sdlc-pilot
 
-Private, non-production pilot repository for the Streamlining Open-Source SDLC workflow.
+Public, non-production pilot repository for the Streamlining Open-Source SDLC workflow.
 
 The pilot uses:
 
@@ -25,13 +25,13 @@ repository.
 ## Status
 
 The Phase 3 pilot story is merged: the read-only `toolchain-status` CLI, fixture, unit
-tests, and minimal CI are in `main`. Phase 4 has started with CI hardening and repository
-readiness documentation. The repository remains private and non-production; no release or
-deployment has been configured.
+tests, and minimal CI are in `main`. Phase 4 has started with CI hardening, repository
+readiness documentation, and protected release-workflow design. The repository remains
+non-production; no release or deployment has been configured.
 
 See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
-and [docs/release-and-rollback.md](docs/release-and-rollback.md) for the current pilot
-process.
+[protected-release-workflow.md](docs/protected-release-workflow.md), and
+[release-and-rollback.md](docs/release-and-rollback.md) for the current pilot process.
 
 ## License
 
@@ -39,7 +39,7 @@ process.
 
 ## Pilot setup
 
-- GitHub repository: `incognitoopensource/sdlc-pilot` (private)
+- GitHub repository: `incognitoopensource/sdlc-pilot` (public)
 - Hermes Kanban board/project: `sdlc-pilot`
 - Infisical project: `sdlc-pilot` (project ID `83f5cdb2-0366-4b5f-85de-b8ecb11f952d`)
 - First story: a small, read-only toolchain-status CLI that reads a local fixture and has

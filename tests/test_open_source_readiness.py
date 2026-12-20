@@ -27,8 +27,10 @@ class OpenSourceReadinessTests(unittest.TestCase):
 
     def test_readme_documents_license_status_and_safety_boundary(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        lowered = readme.lower()
         self.assertIn("MIT", readme)
-        self.assertIn("private", readme.lower())
+        self.assertIn("non-production", lowered)
+        self.assertTrue("public" in lowered or "private" in lowered)
         self.assertIn("No production credentials", readme)
 
     def test_security_and_release_docs_include_private_reporting_and_gates(self) -> None:
