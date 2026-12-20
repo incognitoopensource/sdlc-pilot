@@ -8,4 +8,6 @@ documentation, verification tests, and accurate README status; keep the reposito
 perform no publication/release/deployment, and do not invent a license without a maintainer
 decision.
 
+**License decision:** The maintainer explicitly selected the MIT license for this repository on 2026-12-20; the MIT `LICENSE` file is the approved license for this story.
+
 **Gate status:** Gate 1 approved for this story; Gate 2 remains pending human merge approval.
