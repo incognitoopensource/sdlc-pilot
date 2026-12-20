@@ -9,6 +9,7 @@ The pilot uses:
 - **OMNIROUTE** for model routing.
 - **Infisical** for AI-tool/application secrets, with loopback-only local access.
 - Human approval gates for the technical spec, merge, and any production action.
+- A local, isolated MetaMCP pilot for read-only documentation, browser QA, and database inspection; it is not yet an OpenCode provider.
 
 No production credentials, production data, or production deployment access belong in this
 repository.
@@ -25,10 +26,10 @@ repository.
 ## Status
 
 The Phase 3 pilot story is merged: the read-only `toolchain-status` CLI, fixture, unit
-tests, and minimal CI are in `main`. Phase 4 has started with CI hardening, repository
-readiness documentation, protected release-workflow design, and local release dry-run
-verification. The repository remains non-production; no release or deployment has been
-configured.
+tests, and minimal CI are in `main`. Phase 4 has completed CI hardening, open-source
+readiness, protected release-workflow design, local and end-to-end dry-run verification, and
+Node.js 24 action-pin updates through PR #7 (`e06eb51`). The repository remains
+non-production; no release or deployment has been configured.
 
 See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
 [protected-release-workflow.md](docs/protected-release-workflow.md),
