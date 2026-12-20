@@ -23,7 +23,6 @@ on:
 
 permissions:
   contents: read
-  deployments: write
 
 jobs:
   verify:
@@ -66,7 +65,7 @@ jobs:
           mypy toolchain_status tests
       - name: Run local release dry-run verification
         run: |
-          ./bin/release-dry-run --environment "${{ inputs.environment }}" --ref "${{ inputs.ref }}" --gate3-approved --repo .
+          ./bin/release-dry-run --environment "${{ inputs.environment }}" --ref "${{ inputs.ref }}" ${{ inputs.gate3_approved && '--gate3-approved' || '' }} --repo .
       - name: Record dry-run release evidence
         run: |
           echo "Dry run only; environment=${{ inputs.environment }}; ref=${{ inputs.ref }}; commit=$(git rev-parse HEAD)"
