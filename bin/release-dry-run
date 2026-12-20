@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Validate and print the manual release workflow plan without deploying anything."""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+ALLOWED_ENVIRONMENTS = ("staging", "production")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--environment",
+        required=True,
+        choices=ALLOWED_ENVIRONMENTS,
+        help="Protected GitHub environment to target",
+    )
+    parser.add_argument(
+        "--ref",
+        required=True,
+        help="Git ref to verify (branch, tag, or commit)",
+    )
+    parser.add_argument(
+        "--gate3-approved",
+        action="store_true",
+        help="Confirm that the human maintainer explicitly approved Gate 3",
+    )
+    parser.add_argument(
+        "--repo",
+        default=".",
+        help="Repository path used only to resolve the ref for display (default: .)",
+    )
+    return parser
+
+
+def resolve_commit(repo: Path, ref: str) -> str:
+    """Resolve the ref locally; never checks out, pushes, or deploys."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repo), "rev-parse", "--verify", f"{ref}^{{commit}}"],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError(f"could not resolve ref {ref!r} in {repo}: {exc}") from exc
+    return result.stdout.strip()
+
+
+def validate(args: argparse.Namespace) -> tuple[str, str]:
+    if args.environment not in ALLOWED_ENVIRONMENTS:
+        raise ValueError(f"environment must be one of {ALLOWED_ENVIRONMENTS}")
+    ref = args.ref.strip()
+    if not ref:
+        raise ValueError("ref must not be blank")
+    if not args.gate3_approved:
+        raise ValueError("Gate 3 approval is required; no release action was performed")
+    repo = Path(args.repo).expanduser().resolve()
+    commit = resolve_commit(repo, ref)
+    return ref, commit
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        ref, commit = validate(args)
+    except ValueError as exc:
+        print(f"release-dry-run: {exc}", file=sys.stderr)
+        return 2
+
+    environment = args.environment
+    print(f"Dry-run release plan for environment: {environment}")
+    print(f"Ref: {ref}")
+    print(f"Commit: {commit}")
+    print("Gate 3 confirmation: recorded")
+    print("Protected environment approval: required in GitHub before any future deployment job")
+    print("No deployment, tag, publish, migration, or production action was performed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

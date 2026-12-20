@@ -23,19 +23,30 @@ on:
 
 permissions:
   contents: read
-  deployments: write
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Require explicit Gate 3 confirmation
+      - name: Require explicit Gate 3 confirmation and validate inputs
+        env:
+          TARGET_ENV: ${{ inputs.environment }}
+          TARGET_REF: ${{ inputs.ref }}
+          GATE3_APPROVED: ${{ inputs.gate3_approved }}
         run: |
-          if [ "${{ inputs.gate3_approved }}" != "true" ]; then
+          if [ "${GATE3_APPROVED}" != "true" ]; then
             echo "Gate 3 approval is required; no release action was performed." >&2
             exit 1
           fi
-          echo "Gate 3 confirmation recorded for environment ${{ inputs.environment }}."
+          case "${TARGET_ENV}" in
+            staging|production) ;;
+            *) echo "invalid environment: ${TARGET_ENV}" >&2; exit 1 ;;
+          esac
+          if [ -z "${TARGET_REF}" ]; then
+            echo "ref must not be blank" >&2
+            exit 1
+          fi
+          echo "Gate 3 confirmation recorded for environment ${TARGET_ENV}."
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ inputs.ref }}
@@ -52,6 +63,9 @@ jobs:
           python -m unittest discover -v
           ruff check toolchain_status tests
           mypy toolchain_status tests
+      - name: Run local release dry-run verification
+        run: |
+          ./bin/release-dry-run --environment "${{ inputs.environment }}" --ref "${{ inputs.ref }}" ${{ inputs.gate3_approved && '--gate3-approved' || '' }} --repo .
       - name: Record dry-run release evidence
         run: |
           echo "Dry run only; environment=${{ inputs.environment }}; ref=${{ inputs.ref }}; commit=$(git rev-parse HEAD)"

@@ -26,8 +26,9 @@ repository.
 
 The Phase 3 pilot story is merged: the read-only `toolchain-status` CLI, fixture, unit
 tests, and minimal CI are in `main`. Phase 4 has started with CI hardening, repository
-readiness documentation, and protected release-workflow design. The repository remains
-non-production; no release or deployment has been configured.
+readiness documentation, protected release-workflow design, and local release dry-run
+verification. The repository remains non-production; no release or deployment has been
+configured.
 
 See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
 [protected-release-workflow.md](docs/protected-release-workflow.md), and
